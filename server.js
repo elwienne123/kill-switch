@@ -1,12 +1,25 @@
 const express = require("express");
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+let killSwitch = "ON";
+
+app.get("/", (req, res) => {
+    res.send("Server is running");
+});
 
 app.get("/killswitch", (req, res) => {
-    res.send("ON");
+    res.send(killSwitch);
 });
 
-app.listen(PORT, () => {
-    console.log("Server running");
+app.get("/on", (req, res) => {
+    killSwitch = "ON";
+    res.send("Switch ON");
 });
+
+app.get("/off", (req, res) => {
+    killSwitch = "OFF";
+    res.send("Switch OFF");
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Running"));
